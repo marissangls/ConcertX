@@ -15,6 +15,10 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.concertx.R
 import com.example.concertx.data.local.DatabaseHelper
 import com.example.concertx.data.local.SessionManager
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 import org.w3c.dom.Text
 import java.text.NumberFormat
 import java.util.Locale
@@ -58,6 +62,17 @@ class DetailActivity : AppCompatActivity() {
         val resId = resources.getIdentifier(concert.image, "drawable", packageName)
         findViewById<ImageView>(R.id.imgPoster).setImageResource(if(resId != 0) resId else R.drawable.ic_logo)
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
+
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
+        mapFragment.getMapAsync { map ->
+            val position = LatLng(concert.latitude, concert.longitude)
+            val marker = map.addMarker(MarkerOptions().position(position).title(concert.venue))
+            marker?.showInfoWindow()
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 15f))
+
+            map.uiSettings.isScrollGesturesEnabled = false
+            map.uiSettings.isZoomControlsEnabled = true
+        }
 
         etQuantity.doAfterTextChanged {
             val qty = it.toString().toIntOrNull() ?: 0
