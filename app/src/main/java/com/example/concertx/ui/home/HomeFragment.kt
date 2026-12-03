@@ -26,6 +26,10 @@ class HomeFragment : Fragment(R.layout.home_fragment) {
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
 
+        view.findViewById<View>(R.id.btnSearch).setOnClickListener {
+            startActivity(Intent(requireContext(), SearchActivity::class.java))
+        }
+
         ConcertApi.fetchAndSave(requireContext()){
             if(isAdded) adapter.submit(db.getAllConcerts())
         }

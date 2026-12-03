@@ -133,9 +133,10 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    fun getAllConcerts(): List<Concert>{
+    fun getAllConcerts(keyword: String = ""): List<Concert>{
+        val like = "%$keyword"
         val list = mutableListOf<Concert>()
-        val result = readableDatabase.rawQuery("SELECT ConcertID, Title, Artist, Venue, City, Latitude, Longitude, Date, Price, Image, Description, Stock FROM Concerts ORDER BY ConcertID", null)
+        val result = readableDatabase.rawQuery("SELECT ConcertID, Title, Artist, Venue, City, Latitude, Longitude, Date, Price, Image, Description, Stock FROM Concerts WHERE Title LIKE ? OR Artist LIKE ? OR City LIKE ? ORDER BY ConcertID", arrayOf(like, like, like))
         while(result.moveToNext()){
             list.add(
                 Concert(
