@@ -74,13 +74,13 @@
                 android:textColor="@color/floral_white"
                 tools:text="2 tickets" />
 
-            <TextView
-                android:id="@+id/tvTotal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.ConcertX.Body"
-                android:textColor="@color/coral"
-                tools:text="Rp 1.500.000" />
+<!--            <TextView-->
+<!--                android:id="@+id/tvTotal"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:textAppearance="@style/TextAppearance.ConcertX.Body"-->
+<!--                android:textColor="@color/coral"-->
+<!--                tools:text="Rp 1.500.000" />-->
         </LinearLayout>
     </LinearLayout>
 

@@ -1,6 +1,5 @@
 package com.example.concertx.data.local
 
-import android.R
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
@@ -221,5 +220,46 @@ class DatabaseHelper(context: Context) :
         }finally{
             db.endTransaction()
         }
+    }
+
+    fun getTransactionByUser(userId: Int): List<ItemTransaction>{
+        val list = mutableListOf<ItemTransaction>()
+        val result = readableDatabase.rawQuery(
+            """
+                SELECT t.TransactionID, t.ConcertID, c.Title, c.Venue, c.City, c.Date, c.Image, t.Quantity 
+                FROM "Transaction" t
+                JOIN Concerts c ON c.ConcertID = t.ConcertID
+                WHERE t.UserID = ?
+                ORDER BY t.TransactionID DESC
+                """.trimIndent(), arrayOf(userId.toString()))
+
+        while(result.moveToNext()){
+            list.add(
+                ItemTransaction(
+                    transactionId = result.getInt(0),
+                    concertId = result.getInt(1),
+                    title = result.getString(2),
+                    venue = result.getString(3),
+                    city = result.getString(4),
+                    date = result.getString(5),
+                    image = result.getString(6) ?: "",
+                    quantity = result.getInt(7),
+                )
+            )
+        }
+        result.close()
+        return list
+    }
+
+    fun updateTransactionQuantity(transactionId: Int, quantity: Int){
+        writableDatabase.execSQL(
+            "UPDATE \"Transaction\" SET Quantity = ? WHERE TransactionID = ?", arrayOf(quantity, transactionId)
+        )
+    }
+
+    fun deleteTransaction(transactionId: Int){
+        writableDatabase.execSQL(
+            "DELETE FROM \"Transaction\" WHERE TransactionID = ?", arrayOf(transactionId)
+        )
     }
 }
