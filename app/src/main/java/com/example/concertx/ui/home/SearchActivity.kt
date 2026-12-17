@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -23,6 +24,8 @@ class SearchActivity : AppCompatActivity() {
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+
+        findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
 
         val db = DatabaseHelper(this)
         val etSearch = findViewById<EditText>(R.id.etSearch)

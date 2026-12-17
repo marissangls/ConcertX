@@ -38,7 +38,7 @@ class LoginActivity : AppCompatActivity() {
         val phone = db.getPhoneByUsername(username)
 
         if(phone == null){
-            Toast.makeText(this, "Phone Number NOt Found", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Phone number not found", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -56,7 +56,6 @@ class LoginActivity : AppCompatActivity() {
         intent.putExtra("username", username)
         startActivity(intent)
 
-        Toast.makeText(this, "test dlu ini otpnye: $otp", Toast.LENGTH_LONG).show()
         finish()
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,16 +87,6 @@ class LoginActivity : AppCompatActivity() {
             } else if (!db.checkLogin(username, password)) {
                 Toast.makeText(this, "Password is incorrect", Toast.LENGTH_SHORT).show()
             } else {
-//                Toast.makeText(this, "Login success", Toast.LENGTH_SHORT).show()
-//
-//                val otp = (100000..999999).random().toString()
-//                val intent = Intent(this, OtpActivity::class.java)
-//                intent.putExtra("otp", otp)
-//                intent.putExtra("sentAt", System.currentTimeMillis())
-//                startActivity(intent)
-//
-//                Toast.makeText(this, "test dlu ini otpnye: $otp", Toast.LENGTH_LONG).show()
-//                finish()
 
                 pendingUsername = username
                 if(ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED){

@@ -106,7 +106,7 @@ class OtpActivity : AppCompatActivity() {
 
         tvResend.setOnClickListener {
             if(resendCount >= 3){
-                Toast.makeText(this, "Reached 3 otp limit attempt", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Maximum resend attempts reached", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val phone = db.getPhoneByUsername(username)?: return@setOnClickListener
@@ -114,14 +114,13 @@ class OtpActivity : AppCompatActivity() {
             val newOtpCode = (100000..999999).random().toString()
 
             if(!SmsSender.sendOtp(this, phone, newOtpCode)){
-                Toast.makeText(this, "Failed to send Otp", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Failed to send OTP", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             otpCode = newOtpCode
             sentAt = System.currentTimeMillis()
             resendCount++
-            Toast.makeText(this, "ni otp yg neww new $otpCode", Toast.LENGTH_SHORT).show()
             startThirtyCooldown()
         }
     }

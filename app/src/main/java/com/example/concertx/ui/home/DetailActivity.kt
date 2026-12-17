@@ -1,7 +1,6 @@
 package com.example.concertx.ui.home
 
 import android.os.Bundle
-import android.view.WindowInsets
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
@@ -19,7 +18,6 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
-import org.w3c.dom.Text
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -88,6 +86,8 @@ class DetailActivity : AppCompatActivity() {
                 Toast.makeText(this, "Quantity must be filled", Toast.LENGTH_SHORT).show()
             } else if (qty == null || qty <= 0) {
                 Toast.makeText(this, "Quantity must be a number more than 0", Toast.LENGTH_SHORT).show()
+            } else if (stock <= 0) {
+                Toast.makeText(this, "Ticket is sold out", Toast.LENGTH_SHORT).show()
             } else if (qty > stock) {
                 Toast.makeText(this, "Quantity exceeds available stock ($stock)", Toast.LENGTH_SHORT).show()
             } else {
